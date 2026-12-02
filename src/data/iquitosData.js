@@ -1,0 +1,276 @@
+export const IQUITOS_CENTER = [-3.7437, -73.2516]
+
+export const REPORT_STATUS = {
+  critical: {
+    id: 'critical',
+    label: 'Punto crítico urgente',
+    shortLabel: 'Crítico',
+    color: '#dc2626',
+    badgeClass: 'bg-red-100 text-red-800 border-red-200',
+    dotClass: 'bg-red-600',
+  },
+  in_progress: {
+    id: 'in_progress',
+    label: 'En proceso de atención',
+    shortLabel: 'En proceso',
+    color: '#d97706',
+    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+    dotClass: 'bg-amber-500',
+  },
+  clean: {
+    id: 'clean',
+    label: 'Punto limpio / recuperado',
+    shortLabel: 'Limpio',
+    color: '#059669',
+    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    dotClass: 'bg-emerald-600',
+  },
+}
+
+export const WASTE_TYPES = [
+  'Botellas PET y plásticos',
+  'Residuos en río o quebrada',
+  'Basura de mercado / orgánicos',
+  'Acumulación en esquina urbana',
+  'Desmonte y voluminosos',
+]
+
+export const PRESET_ZONES = [
+  { name: 'Plaza de Armas de Iquitos', lat: -3.7491, lng: -73.2538 },
+  { name: 'Mercado de Belén (Zona Baja)', lat: -3.7586, lng: -73.2496 },
+  { name: 'Puerto de Nanay (Bellavista)', lat: -3.7024, lng: -73.2468 },
+  { name: 'Laguna de Moronacocha', lat: -3.7495, lng: -73.2689 },
+  { name: 'Mercado Modelo de Punchana', lat: -3.7267, lng: -73.2431 },
+  { name: 'Malecón Tarapacá (Río Itaya)', lat: -3.7518, lng: -73.2484 },
+  { name: 'Terminal Fluvial Masusa', lat: -3.7198, lng: -73.2379 },
+  { name: 'Plaza 28 de Julio', lat: -3.7556, lng: -73.2547 },
+]
+
+export const INITIAL_REPORTS = [
+  {
+    id: 'rep-belen-01',
+    zone: 'Mercado de Belén — Pasaje Paquito',
+    district: 'Belén',
+    lat: -3.7586,
+    lng: -73.2496,
+    status: 'critical',
+    wasteType: 'Basura de mercado / orgánicos',
+    description:
+      'Acumulación de bolsas plásticas, cajas y residuos orgánicos cerca del embarcadero del río Itaya. Urge retiro antes de la lluvia.',
+    reporter: 'Rosa Marina T. (Vecina de Belén)',
+    reportedAt: 'Hace 18 min',
+    priorityScore: 98,
+    estimatedBags: 16,
+  },
+  {
+    id: 'rep-nanay-02',
+    zone: 'Puerto de Nanay — Bellavista Nanay',
+    district: 'Punchana',
+    lat: -3.7024,
+    lng: -73.2468,
+    status: 'critical',
+    wasteType: 'Botellas PET y plásticos',
+    description:
+      'Alta concentración de botellas PET y envases descartables en la orilla junto a los botes turísticos.',
+    reporter: 'Luis Ángel P. (Bote turístico)',
+    reportedAt: 'Hace 42 min',
+    priorityScore: 95,
+    estimatedBags: 22,
+  },
+  {
+    id: 'rep-moronacocha-03',
+    zone: 'Laguna de Moronacocha — Malecón',
+    district: 'Iquitos',
+    lat: -3.7495,
+    lng: -73.2689,
+    status: 'critical',
+    wasteType: 'Residuos en río o quebrada',
+    description:
+      'Residuos plásticos flotando en la quebrada y en el acceso peatonal del malecón de Moronacocha.',
+    reporter: 'Club Eco-UNAP',
+    reportedAt: 'Hace 1 h',
+    priorityScore: 92,
+    estimatedBags: 14,
+  },
+  {
+    id: 'rep-punchana-04',
+    zone: 'Mercado Modelo de Punchana — Av. La Marina',
+    district: 'Punchana',
+    lat: -3.7267,
+    lng: -73.2431,
+    status: 'in_progress',
+    wasteType: 'Basura de mercado / orgánicos',
+    description:
+      'Cuadrilla Norte con motofurgón #04 realizando barrido y acopio de sacos en la esquina principal.',
+    reporter: 'Cuadrilla Municipal Punchana',
+    reportedAt: 'Hace 1 h 20 min',
+    priorityScore: 72,
+    estimatedBags: 9,
+  },
+  {
+    id: 'rep-masusa-05',
+    zone: 'Terminal Fluvial Masusa — Zona Carga',
+    district: 'Punchana',
+    lat: -3.7198,
+    lng: -73.2379,
+    status: 'in_progress',
+    wasteType: 'Botellas PET y plásticos',
+    description:
+      'Segregación activa de botellas PET dejadas por embarcaciones fluviales rumbo al río Amazonas.',
+    reporter: 'Brigada Jóvenes del Amazonas',
+    reportedAt: 'Hace 2 h',
+    priorityScore: 68,
+    estimatedBags: 11,
+  },
+  {
+    id: 'rep-28julio-06',
+    zone: 'Plaza 28 de Julio — Esquina Jr. Moore',
+    district: 'Iquitos',
+    lat: -3.7556,
+    lng: -73.2547,
+    status: 'critical',
+    wasteType: 'Acumulación en esquina urbana',
+    description:
+      'Bolsas rotas por perros callejeros frente al paradero. Se requiere recolección rápida.',
+    reporter: 'Carlos V. (Mototaxista)',
+    reportedAt: 'Hace 2 h 15 min',
+    priorityScore: 86,
+    estimatedBags: 8,
+  },
+  {
+    id: 'rep-plaza-07',
+    zone: 'Plaza de Armas de Iquitos — Jr. Próspero',
+    district: 'Iquitos',
+    lat: -3.7491,
+    lng: -73.2538,
+    status: 'clean',
+    wasteType: 'Botellas PET y plásticos',
+    description:
+      'Punto recuperado y con puntos ecológicos de acopio PET funcionando con vecinos y turistas.',
+    reporter: 'Brigada Colegio San Agustín',
+    reportedAt: 'Limpio hoy · 10:30 a. m.',
+    priorityScore: 10,
+    estimatedBags: 0,
+  },
+  {
+    id: 'rep-malecon-08',
+    zone: 'Malecón Tarapacá — Mirador Río Itaya',
+    district: 'Iquitos',
+    lat: -3.7518,
+    lng: -73.2484,
+    status: 'clean',
+    wasteType: 'Residuos en río o quebrada',
+    description:
+      'Franja recuperada por estudiantes de la UNAP y vecinos. Más de 340 botellas PET rescatadas.',
+    reporter: 'Voluntariado Verde Loreto',
+    reportedAt: 'Limpio hoy · 08:45 a. m.',
+    priorityScore: 5,
+    estimatedBags: 0,
+  },
+]
+
+export const INITIAL_BRIGADES = [
+  {
+    id: 'brig-nanay',
+    title: 'Rescate de Orillas — Puerto de Nanay',
+    date: 'Sábado 05 Dic',
+    time: '07:00 a. m. - 11:00 a. m.',
+    location: 'Embarcadero Bellavista Nanay',
+    river: 'Río Nanay',
+    organizer: 'UNAP + Vecinos de Punchana',
+    spotsTotal: 45,
+    spotsTaken: 34,
+    joined: false,
+  },
+  {
+    id: 'brig-moronacocha',
+    title: 'Minga Juvenil en Laguna Moronacocha',
+    date: 'Domingo 06 Dic',
+    time: '07:30 a. m. - 11:30 a. m.',
+    location: 'Malecón de Moronacocha',
+    river: 'Quebrada Moronacocha',
+    organizer: 'Colegio Nacional de Iquitos (CNI)',
+    spotsTotal: 35,
+    spotsTaken: 28,
+    joined: false,
+  },
+  {
+    id: 'brig-belen',
+    title: 'Trueque PET en Mercado de Belén',
+    date: 'Miércoles 09 Dic',
+    time: '08:00 a. m. - 12:00 m.',
+    location: 'Ingreso Pasaje Paquito, Belén',
+    river: 'Río Itaya',
+    organizer: 'Jóvenes Recicladores de Belén',
+    spotsTotal: 30,
+    spotsTaken: 19,
+    joined: false,
+  },
+  {
+    id: 'brig-sanjuan',
+    title: 'Ruta Verde — Quebrada Rumiyacu',
+    date: 'Sábado 12 Dic',
+    time: '06:45 a. m. - 10:30 a. m.',
+    location: 'Av. Quiñones Km 3.5, San Juan Bautista',
+    river: 'Cuenca Nanay / Itaya',
+    organizer: 'IESTP Pedro A. del Águila Hidalgo',
+    spotsTotal: 40,
+    spotsTaken: 23,
+    joined: false,
+  },
+]
+
+export const INSTITUTIONS = [
+  'UNAP — Univ. Nacional de la Amazonía Peruana',
+  'UCP — Univ. Científica del Perú',
+  'IESTP Pedro A. del Águila Hidalgo',
+  'Colegio Nacional de Iquitos (CNI)',
+  'Colegio San Agustín de Iquitos',
+  'Colegio Sagrado Corazón',
+  'I.E. Mariscal Óscar R. Benavides (MORB)',
+  'Vecino / Brigada Barrial Independiente',
+]
+
+export const INITIAL_PET_LOGS = [
+  {
+    id: 'pet-1',
+    student: 'Valeria Panduro',
+    institution: 'UNAP — Univ. Nacional de la Amazonía Peruana',
+    zone: 'Malecón Tarapacá',
+    bottles: 185,
+    time: 'Hace 25 min',
+  },
+  {
+    id: 'pet-2',
+    student: 'Diego Rengifo',
+    institution: 'Colegio Nacional de Iquitos (CNI)',
+    zone: 'Plaza 28 de Julio',
+    bottles: 120,
+    time: 'Hace 1 h',
+  },
+  {
+    id: 'pet-3',
+    student: 'Camila Shapiama',
+    institution: 'UCP — Univ. Científica del Perú',
+    zone: 'San Juan Bautista',
+    bottles: 240,
+    time: 'Hace 3 h',
+  },
+]
+
+export const CREDENTIAL_AVATARS = [
+  { id: 'guacamayo', label: 'Guacamayo', bg: '#fef3c7', accent: '#dc2626', emoji: '🦜' },
+  { id: 'delfin', label: 'Bufeo Colorado', bg: '#fce7f3', accent: '#db2777', emoji: '🐬' },
+  { id: 'jaguar', label: 'Otorongo', bg: '#ffedd5', accent: '#ea580c', emoji: '🐆' },
+  { id: 'charapa', label: 'Charapa', bg: '#dcfce7', accent: '#059669', emoji: '🐢' },
+  { id: 'victoria', label: 'Victoria Regia', bg: '#d1fae5', accent: '#047857', emoji: '🪷' },
+  { id: 'mono', label: 'Mono Choro', bg: '#e0f2fe', accent: '#0284c7', emoji: '🐒' },
+]
+
+export const LORETO_TIPS = [
+  '¡Asu mare, paisano! Cada botella PET reciclada evita plásticos flotando en nuestro río Nanay.',
+  '¿Sabías que 35 botellas PET recicladas equivalen a 1 kg de plástico fuera de nuestras quebradas?',
+  '¡Qué bacán verte por aquí! Puedes hacer clic directo en el mapa de Iquitos para marcar un punto crítico.',
+  '¡Fuerza, Loreto! Si eres de la cuadrilla municipal, activa el Modo Cuadrilla para ver rutas directas en Google Maps.',
+  '¡Orgullo loretano! Descarga tu credencial de Voluntario Amazónico y compártela con tu cole o universidad.',
+]

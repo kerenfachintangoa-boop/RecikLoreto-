@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Gentle Amazonian breeze falling leaves */
+@keyframes leafFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(48vh) translateX(28px) rotate(140deg);
+    opacity: 0.28;
+  }
+  88% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(105vh) translateX(-18px) rotate(310deg);
+    opacity: 0;
+  }
+}
+
+@keyframes macawFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes macawCelebrate {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.12) rotate(-6deg);
+  }
+  50% {
+    transform: scale(1.16) rotate(6deg);
+  }
+  75% {
+    transform: scale(1.08) rotate(-4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes markerPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(220, 38, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+.leaf-particle {
+  animation-name: leafFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.macaw-idle {
+  animation: macawFloat 3.4s ease-in-out infinite;
+}
+
+.macaw-celebrate {
+  animation: macawCelebrate 0.7s ease-in-out 2;
+}
+
+/* Custom Leaflet map styling & Amazonian backdrop */
+.leaflet-container {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(14, 116, 144, 0.18), transparent 60%),
+    #e6f4ef;
+}
+
+.recik-pin-critical {
+  animation: markerPulse 2s infinite;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: 0 16px 35px -8px rgba(6, 78, 59, 0.22);
+  border: 1px solid rgba(16, 185, 129, 0.18);
+  padding: 2px;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  min-width: 220px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-particle,
+  .macaw-idle,
+  .macaw-celebrate,
+  .recik-pin-critical {
+    animation: none !important;
+  }
+}
+
+/* Print only the Digital Credential when printing */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-credential,
+  #printable-credential * {
+    visibility: visible !important;
+  }
+  #printable-credential {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 440px !important;
+    box-shadow: none !important;
+  }
+}
